@@ -166,7 +166,8 @@ function pick(id){
       const seek=function(){ try{ v.currentTime=st; }catch(e){} };
       if(v.readyState>=1 && same){ seek(); } else { v.addEventListener("loadedmetadata", seek, {once:true}); }
     }
-    v.play().catch(function(){});
+    const pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){ try{ v.muted = true; v.play().catch(function(){}); }catch(e){} });
   }else{
     v.pause(); v.removeAttribute("src"); v.removeAttribute("data-id"); v.removeAttribute("data-src"); v.load();
     document.getElementById("phTitle").textContent=it.code+" "+it.title;
@@ -186,6 +187,7 @@ function switchTab(t){
 
 renderNav();
 pick("0");
+document.addEventListener("click", function(){ const vv=document.getElementById("video"); if(vv && vv.muted){ vv.muted=false; } }, true);
 </script>
 </body>
 </html>
